@@ -1,0 +1,9 @@
+-- Power BI measures. Import output/powerbi/*.csv as tables first.
+Total Txn Value      = SUM ( daily_volume[txn_value] )
+Total Txn Count      = SUM ( daily_volume[txn_count] )
+Reconciliation Breaks = COUNTROWS ( reconciliation_breaks )
+Break Rate %         = DIVIDE ( [Reconciliation Breaks], [Total Txn Count] ) * 100
+High Risk Flags      = COUNTROWS ( high_risk_transactions )
+Exceptions Raised    = SUM ( exception_sla[raised] )
+Exceptions Resolved  = SUM ( exception_sla[resolved] )
+Open Exceptions      = [Exceptions Raised] - [Exceptions Resolved]
